@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1e8">
+<title>Harini & Izzat Irfan | Engagement Invitation</title>
+
+<style>
+:root{
+  --sage:#7d927c;
+  --deep:#526b56;
+  --pale:#e7ede2;
+  --gold:#b99b61;
+  --ink:#586454;
+  --paper:#fffefa;
+  --muted:#879181;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  background:#edf0e8;
+  color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;
+}
+
+.page{
+  min-height:100vh;
+  padding:48px 16px 58px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 10% 15%,#dce6d8 0,transparent 34%),
+    radial-gradient(ellipse at 92% 85%,#e0e8dc 0,transparent 36%),
+    #f2f4ed;
+}
+
+.invite{
+  width:min(100%,760px);
+  margin:auto;
+  position:relative;
+  background:var(--paper);
+  border:1px solid #c8b98e;
+  box-shadow:0 22px 70px #50634b20;
+  overflow:hidden;
+}
+
+.invite:before{
+  content:'';
+  position:absolute;
+  inset:11px;
+  border:1px solid #d8d0b6;
+  pointer-events:none;
+  z-index:1;
+}
+
+.top-art,.bottom-art{
+  position:absolute;
+  width:250px;
+  height:300px;
+  opacity:.82;
+  pointer-events:none;
+}
+
+.top-art{top:-18px;left:-18px}
+
+.bottom-art{
+  right:-20px;
+  bottom:-15px;
+  transform:rotate(180deg);
+}
+
+.gold-swoop{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+
+.content{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  padding:60px clamp(24px,7vw,76px) 68px;
+}
+
+.kicker{
+  font:10px/1.8 Arial,sans-serif;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--sage);
+  margin:8px 0;
+}
+
+.bismillah{
+  font-size:25px;
+  color:var(--deep);
+  margin:8px 0 18px;
+  direction:rtl;
+}
+
+.small-leaf{
+  font-size:20px;
+  color:var(--sage);
+  letter-spacing:8px;
+  margin:8px 0 14px;
+}
+
+h1{
+  font-weight:normal;
+  color:var(--deep);
+  font-size:clamp(39px,8vw,65px);
+  line-height:1.08;
+  margin:17px 0 8px;
+}
+
+.amp{
+  color:var(--gold);
+  font-style:italic;
+}
+
+.subnames{
+  font-size:13px;
+  line-height:2;
+  color:#82907b;
+  letter-spacing:.5px;
+}
+
+.intro{
+  max-width:520px;
+  margin:22px auto;
+  font-size:15px;
+  line-height:1.9;
+}
+
+.rule{
+  width:70px;
+  height:1px;
+  background:var(--gold);
+  margin:25px auto;
+}
+
+.date{
+  font-size:clamp(27px,5vw,36px);
+  letter-spacing:4px;
+  color:var(--deep);
+  margin:8px 0;
+}
+
+.time{
+  font:11px Arial,sans-serif;
+  letter-spacing:2px;
+  color:#75836f;
+}
+
+.venue{
+  font-size:18px;
+  color:var(--deep);
+  margin:10px 0 6px;
+}
+
+.address{
+  font-size:14px;
+  line-height:1.9;
+}
+
+.countdown{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 19px;
+  margin:18px auto 4px;
+  border:1px solid #d7d2bd;
+  border-radius:40px;
+  color:var(--deep);
+  font:11px Arial,sans-serif;
+  letter-spacing:1.2px;
+  background:#fbfcf8;
+}
+
+.countdown strong{
+  font-size:18px;
+  color:var(--gold);
+  font-weight:normal;
+}
+
+.section-title{
+  font-size:19px;
+  color:var(--deep);
+  margin:0 0 14px;
+}
+
+.timeline{
+  max-width:440px;
+  margin:12px auto 0;
+  text-align:left;
+}
+
+.event{
+  display:grid;
+  grid-template-columns:94px 1fr;
+  gap:14px;
+  padding:11px 4px;
+  border-bottom:1px solid #e8eadf;
+  font-size:14px;
+  line-height:1.55;
+}
+
+.event:last-child{border:0}
+
+.event time{
+  font:11px Arial,sans-serif;
+  letter-spacing:1px;
+  color:var(--deep);
+  padding-top:3px;
+  white-space:nowrap;
+}
+
+/* DRESS CODE */
+
+.dress-note{
+  font-size:13px;
+  line-height:1.8;
+  max-width:500px;
+  margin:0 auto 16px;
+}
+
+.dress-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  max-width:490px;
+  margin:0 auto;
+  text-align:left;
+}
+
+.dress-card{
+  padding:15px 16px;
+  background:#f8faf5;
+  border:1px solid #dce5d7;
+  border-radius:8px;
+  box-shadow:0 5px 16px #526b5610;
+}
+
+.dress-card h3{
+  margin:0 0 8px;
+  color:var(--deep);
+  font-size:15px;
+  font-weight:normal;
+}
+
+.dress-card p{
+  margin:0;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.dress-photo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:310px;
+  min-height:310px;
+  margin:10px 0 14px;
+  overflow:hidden;
+  border:1px solid #d9e2d4;
+  border-radius:7px;
+  background:#fffefa;
+  box-shadow:inset 0 0 0 4px #f5f7f1;
+}
+
+.dress-photo img{
+  display:block;
+  width:100%;
+  height:100%;
+  padding:7px;
+  object-fit:contain;
+  object-position:center;
+  background:#fffefa;
+}
+
+/* CONTACT AND FOOTER */
+
+.contact{
+  font-size:14px;
+  line-height:2;
+}
+
+.contact a{
+  color:var(--deep);
+  text-decoration:none;
+}
+
+.contact a:hover{
+  color:var(--gold);
+}
+
+.prayer{
+  max-width:560px;
+  margin:0 auto;
+  font-size:14px;
+  line-height:2.05;
+}
+
+.signature{
+  font-size:16px;
+  font-style:italic;
+  color:var(--sage);
+  margin-top:16px;
+}
+
+.footer{
+  margin-top:26px;
+  font:9px Arial,sans-serif;
+  letter-spacing:2px;
+  color:#929b8c;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:520px){
+  .page{
+    padding:18px 9px 30px;
+  }
+
+  .content{
+    padding:48px 22px 50px;
+  }
+
+  .top-art,.bottom-art{
+    width:165px;
+    height:210px;
+  }
+
+  .dress-grid{
+    grid-template-columns:1fr;
+  }
+
+  .event{
+    grid-template-columns:82px 1fr;
+    gap:8px;
+  }
+
+  .bismillah{
+    font-size:22px;
+  }
+}
+
+/* MUSIC BUTTON */
+
+.music-toggle{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:20;
+  border:1px solid #c9bd9b;
+  background:#fffefa;
+  color:#526b56;
+  padding:11px 16px;
+  border-radius:30px;
+  font:11px Arial,sans-serif;
+  letter-spacing:.5px;
+  box-shadow:0 5px 18px #50634b25;
+  cursor:pointer;
+}
+
+.music-toggle:hover{
+  background:#f1f5ed;
+}
+
+@media(max-width:520px){
+  .music-toggle{
+    right:12px;
+    bottom:12px;
+    padding:10px 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="background-music"
+       src="music/bermuara.mp3"
+       preload="auto"
+       autoplay>
+</audio>
+
+<main class="page">
+<article class="invite">
+
+<!-- TOP BOTANICAL DECORATION -->
+
+<svg class="top-art" viewBox="0 0 260 310" aria-hidden="true">
+<defs>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="#b8cbb2"/>
+<stop offset="1" stop-color="#718b73"/>
+</linearGradient>
+</defs>
+
+<g fill="none" stroke="#b99b61" stroke-width="1.1" opacity=".75">
+<path d="M-10 20 Q110 45 170 150 Q208 215 270 245"/>
+<path d="M-20 65 Q95 80 145 180"/>
+<path d="M20 -10 Q45 100 130 155"/>
+</g>
+
+<g fill="url(#leaf)" opacity=".65">
+<ellipse cx="45" cy="45" rx="15" ry="39" transform="rotate(-48 45 45)"/>
+<ellipse cx="78" cy="78" rx="13" ry="34" transform="rotate(42 78 78)"/>
+<ellipse cx="111" cy="112" rx="14" ry="38" transform="rotate(-48 111 112)"/>
+<ellipse cx="144" cy="145" rx="12" ry="34" transform="rotate(45 144 145)"/>
+<ellipse cx="31" cy="111" rx="12" ry="33" transform="rotate(-65 31 111)"/>
+<ellipse cx="88" cy="150" rx="12" ry="32" transform="rotate(62 88 150)"/>
+<ellipse cx="175" cy="190" rx="12" ry="31" transform="rotate(-42 175 190)"/>
+</g>
+
+<g fill="none" stroke="#f7faf3" stroke-width="1.3" opacity=".8">
+<path d="M45 45 Q90 85 170 150"/>
+<path d="M78 78 Q85 95 170 150"/>
+<path d="M111 112 Q125 130 170 150"/>
+</g>
+</svg>
+
+<!-- BOTTOM BOTANICAL DECORATION -->
+
+<svg class="bottom-art" viewBox="0 0 260 310" aria-hidden="true">
+<g fill="#9db49a" opacity=".65">
+<ellipse cx="45" cy="45" rx="15" ry="39" transform="rotate(-48 45 45)"/>
+<ellipse cx="78" cy="78" rx="13" ry="34" transform="rotate(42 78 78)"/>
+<ellipse cx="111" cy="112" rx="14" ry="38" transform="rotate(-48 111 112)"/>
+<ellipse cx="144" cy="145" rx="12" ry="34" transform="rotate(45 144 145)"/>
+<ellipse cx="31" cy="111" rx="12" ry="33" transform="rotate(-65 31 111)"/>
+<ellipse cx="88" cy="150" rx="12" ry="32" transform="rotate(62 88 150)"/>
+</g>
+
+<path d="M-10 20 Q110 45 170 150 Q208 215 270 245"
+fill="none" stroke="#b99b61" stroke-width="1.1"/>
+</svg>
+
+<!-- GOLD DECORATION -->
+
+<svg class="gold-swoop" viewBox="0 0 760 1400"
+preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 280 Q120 190 180 310 T350 410"
+fill="none" stroke="#c6ad78" stroke-width="1" opacity=".28"/>
+
+<path d="M760 920 Q630 830 590 970 T410 1090"
+fill="none" stroke="#c6ad78" stroke-width="1" opacity=".3"/>
+</svg>
+
+<div class="content">
+
+<!-- INTRODUCTION -->
+
+<div class="small-leaf">❧　✧　❧</div>
+
+<p class="bismillah">
+بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+</p>
+
+<p class="kicker">With gratitude to Allah SWT</p>
+
+<p class="intro">
+Together with their families, we joyfully invite you to celebrate the engagement of
+</p>
+
+<div class="rule"></div>
+
+<h1>
+Harini <span class="amp">&</span><br>
+Izzat Irfan
+</h1>
+
+<p class="subnames">
+HARINI BINTI JOHARI<br>
+&<br>
+IZZAT IRFAN BIN RUZAIMI
+</p>
+
+<p class="intro">
+Your presence and prayers would make this meaningful occasion even more special as two families come together to celebrate the beginning of a new journey.
+</p>
+
+<div class="rule"></div>
+
+<!-- DATE -->
+
+<p class="kicker">The engagement day</p>
+
+<p class="date">23 · 01 · 2027</p>
+
+<p class="time">
+SATURDAY &nbsp; | &nbsp; 12:00 PM – 4:00 PM
+</p>
+
+<div class="countdown">
+<strong id="days">51</strong>
+<span id="days-label">DAYS TO GO</span>
+</div>
+
+<div class="rule"></div>
+
+<!-- VENUE -->
+
+<p class="kicker">Venue</p>
+
+<p class="venue">Kampung Sengkang Batu 18</p>
+
+<p class="address">
+Bukit Gambir, Tangkak, Johor<br>
+<em>(Opposite Rumah Anira Kitchen)</em>
+</p>
+
+<div class="rule"></div>
+
+<!-- EVENT FLOW -->
+
+<p class="kicker">A little schedule</p>
+
+<h2 class="section-title">Event Flow</h2>
+
+<div class="timeline">
+
+<div class="event">
+<time>12:00 PM</time>
+<span>Guest Arrival</span>
+</div>
+
+<div class="event">
+<time>12:30 PM</time>
+<span>Discussion Between Both Parties</span>
+</div>
+
+<div class="event">
+<time>01:00 PM</time>
+<span>“Sarong Cincin” Ceremony</span>
+</div>
+
+<div class="event">
+<time>02:00 PM</time>
+<span>Photography Session & Lunch</span>
+</div>
+
+<div class="event">
+<time>04:00 PM</time>
+<span>End of Ceremony</span>
+</div>
+
+</div>
+
+<div class="rule"></div>
+
+<!-- DRESS CODE -->
+
+<p class="kicker">A little style inspiration</p>
+
+<h2 class="section-title">Dress Code</h2>
+
+<p class="dress-note">
+The dress code is totally optional! It’s just to make the event more fun and lively, so no pressure to follow it.
+Yang penting Handsome & Cantik!!
+</p>
+
+<div class="dress-grid">
+
+<!-- MEN -->
+
+<div class="dress-card">
+
+<h3>Men</h3>
+
+<div class="dress-photo">
+<img
+src="images/dresscode-men.jpeg"
+alt="Men's dress code inspiration">
+</div>
+
+<p>
+• Kemeja batik (long sleeve / short sleeve)<br>
+• Any patterned shirt<br>
+• Slack trousers
+</p>
+
+</div>
+
+<!-- WOMEN -->
+
+<div class="dress-card">
+
+<h3>Women</h3>
+
+<div class="dress-photo">
+<img
+src="images/dresscode-women.jpeg"
+alt="Women's dress code inspiration">
+</div>
+
+<p>
+• Baju kurung (patterned / plain)<br>
+• Any colour except orange
+</p>
+
+</div>
+
+</div>
+
+<div class="rule"></div>
+
+<!-- CONTACT -->
+
+<p class="kicker">For any enquiries</p>
+
+<h2 class="section-title">Contact</h2>
+
+<p class="contact">
+<strong>Halim</strong><br>
+<a href="tel:0172154211">017-2154211</a><br>
+
+<strong>Saiful</strong><br>
+<a href="tel:0189172600">018-9172600</a>
+</p>
+
+<div class="rule"></div>
+
+<!-- PRAYER -->
+
+<p class="kicker">A prayer for our journey</p>
+
+<h2 class="section-title"
+lang="ar"
+dir="rtl"
+style="font-size:25px;line-height:2.2;">
+بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+</h2>
+
+<p class="prayer">
+Ya Allah,<br>
+
+Berkatilah ikatan pertunangan ini. Permudahkanlah segala urusan kedua-dua pasangan ini menuju perkahwinan, limpahkanlah kasih sayang dan kesabaran dalam hati mereka, serta peliharalah hubungan mereka daripada segala keburukan. Semoga ikatan ini berkekalan hingga ke jinjang pelamin dan dikurniakan rumah tangga yang bahagia serta diberkati-Mu.
+
+<br><br>
+
+Amin.
+</p>
+
+<p class="signature">( H & I )</p>
+
+<div class="small-leaf">❧　✧　❧</div>
+
+<p class="footer">
+WITH LOVE & GRATITUDE · 23 JANUARY 2027
+</p>
+
+</div>
+</article>
+</main>
+
+<!-- BACKGROUND MUSIC -->
+
+<script>
+const target = new Date('2027-01-23T12:00:00+08:00');
+
+function updateCountdown(){
+  const now = new Date();
+
+  const days = Math.max(
+    0,
+    Math.ceil((target - now) / 86400000)
+  );
+
+  document.getElementById('days').textContent = days;
+
+  document.getElementById('days-label').textContent =
+    days === 1 ? 'DAY TO GO' : 'DAYS TO GO';
+}
+
+updateCountdown();
+
+// Background music
+const backgroundMusic =
+  document.getElementById('background-music');
+
+if(backgroundMusic){
+
+  backgroundMusic.loop = true;
+  backgroundMusic.autoplay = true;
+
+  const startBackgroundMusic = () => {
+
+    if(!backgroundMusic.paused) return;
+
+    backgroundMusic.play()
+      .then(() => {
+
+        document.removeEventListener(
+          'pointerdown',
+          startBackgroundMusic,
+          true
+        );
+
+        document.removeEventListener(
+          'keydown',
+          startBackgroundMusic,
+          true
+        );
+
+        document.removeEventListener(
+          'touchstart',
+          startBackgroundMusic,
+          true
+        );
+
+      })
+      .catch((error) => {
+
+        console.info(
+          'Autoplay is waiting for the first visitor interaction.',
+          error
+        );
+
+      });
+  };
+
+  // Initial autoplay attempt
+  startBackgroundMusic();
+
+  // Browser autoplay fallback
+  document.addEventListener(
+    'pointerdown',
+    startBackgroundMusic,
+    true
+  );
+
+  document.addEventListener(
+    'touchstart',
+    startBackgroundMusic,
+    {capture:true,passive:true}
+  );
+
+  document.addEventListener(
+    'keydown',
+    startBackgroundMusic,
+    true
+  );
+}
+</script>
+
+</body>
+</html>
